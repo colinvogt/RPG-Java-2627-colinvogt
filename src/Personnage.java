@@ -17,6 +17,14 @@ public abstract class Personnage {
         this.defense = Math.max(0, defense);
     }
 
+    public String getNom() {
+        return nom;
+    }
+
+    public int getPointDeVie() {
+        return pointDeVie;
+    }
+
     public boolean estVivant(){
         if (pointDeVie <= 0) {
             return false;
