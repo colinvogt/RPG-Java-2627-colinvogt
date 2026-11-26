@@ -1,2 +1,16 @@
-public class Arme extends Objet{
+public class Arme extends Objet {
+    private final int atkBonus;
+
+    public Arme(int atkBonus) {
+        this.atkBonus = Math.max(1, atkBonus);
+    }
+
+    public int getAtkBonus() {
+        return atkBonus;
+    }
+
+    @Override
+    public void utiliser(Heros cible) {
+        cible.equiperArme(this);
+    }
 }
