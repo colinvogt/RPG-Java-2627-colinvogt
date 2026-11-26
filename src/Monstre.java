@@ -1,2 +1,2 @@
-public abstract class Monstre {
+public abstract class Monstre extends Personnage{
 }

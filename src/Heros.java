@@ -1,2 +1,2 @@
-public abstract class Heros {
+public abstract class Heros extends Personnage {
 }
