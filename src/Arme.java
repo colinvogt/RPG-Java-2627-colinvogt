@@ -2,7 +2,11 @@ public class Arme extends Objet {
     private final int atkBonus;
 
     public Arme(int atkBonus) {
-        super("Arme");
+        this("Arme", atkBonus);
+    }
+
+    public Arme(String nom, int atkBonus) {
+        super(nom);
         this.atkBonus = Math.max(1, atkBonus);
     }
 
@@ -12,7 +16,7 @@ public class Arme extends Objet {
 
     @Override
     public Arme copier() {
-        return new Arme(getAtkBonus());
+        return new Arme(getNom(), getAtkBonus());
     }
 
     @Override

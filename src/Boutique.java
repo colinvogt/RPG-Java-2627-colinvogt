@@ -8,7 +8,9 @@ public class Boutique {
             new Offre(new Potion("Grande potion (+50 PV)", 50), 20),
             new Offre(new Trinket("Amulette (+10 PV max)", Trinket.Stat.PV_MAX, 10), 30),
             new Offre(new Trinket("Anneau (+2 attaque)", Trinket.Stat.ATTAQUE, 2), 30),
-            new Offre(new Trinket("Talisman (+2 défense)", Trinket.Stat.DEFENSE, 2), 30)
+            new Offre(new Trinket("Talisman (+2 défense)", Trinket.Stat.DEFENSE, 2), 30),
+            new Offre(new Arme("Épée (+3 attaque)", 3), 20),
+            new Offre(new Arme("Arc (+4 attaque)", 4), 25)
     );
 
     private final ConsoleIO io;
