@@ -34,6 +34,10 @@ public abstract class Heros extends Personnage {
     }
 
     // XP/Niveau
+    public int getExperience() {
+        return experience;
+    }
+
     public void gagnerXP(int xp) {
         if (xp <= 0) {
             return;

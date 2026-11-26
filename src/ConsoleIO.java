@@ -37,7 +37,7 @@ public final class ConsoleIO {
             try {
                 return Integer.parseInt(saisie);
             } catch (NumberFormatException e) {
-                afficher("Entre un nombre entier.");
+                afficher("Choix invalide. Entre un nombre entier.");
             }
         }
     }

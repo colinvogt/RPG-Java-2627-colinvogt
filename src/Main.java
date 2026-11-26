@@ -7,7 +7,12 @@ public class Main {
     private final Taverne taverne = new Taverne(io);
 
     public static void main(String[] args) {
-        new Main().jouer();
+        Main jeu = new Main();
+        try {
+            jeu.jouer();
+        } catch (java.util.NoSuchElementException finDeSaisie) {
+            jeu.io.afficher("Fin de la saisie.");
+        }
     }
 
     private void jouer() {
@@ -56,6 +61,13 @@ public class Main {
     private void afficherHeros(Heros heros) {
         io.afficher(etat(heros) + " | Niveau " + heros.getNiveau()
                 + " | Attaque " + heros.getAttaque() + " | Défense " + heros.getDefense());
+        Arme arme = heros.getArmeEquipee();
+        io.afficher("Or : " + heros.getOr() + " | XP : " + heros.getExperience() + "/100"
+                + " | Arme : " + (arme == null ? "Aucune" : arme.getNom())
+                + " | Objets : " + heros.getInventaire().size());
+        if (heros instanceof Mage mage) {
+            io.afficher("Mana : " + mage.getMana() + "/" + mage.getManaMax());
+        }
     }
 
     private String etat(Personnage personnage) {
