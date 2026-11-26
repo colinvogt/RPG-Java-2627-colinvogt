@@ -41,4 +41,12 @@ public final class ConsoleIO {
             }
         }
     }
+    public int lireChoix(int maximum) {
+        int choix = lireInt();
+        while (choix < 0 || choix > maximum) {
+            afficher("Choix invalide.");
+            choix = lireInt();
+        }
+        return choix;
+    }
 }

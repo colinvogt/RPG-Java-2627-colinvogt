@@ -10,7 +10,7 @@ public class Main {
     private void jouer() {
         Heros heros = creerHeros();
         while (heros != null) {
-            io.afficher("[1] Voir le héros\n[2] Combattre\n[0] Quitter");
+            io.afficher("[1] Voir le héros\n[2] Combattre\n[3] Inventaire\n[0] Quitter");
             switch (io.lireInt()) {
                 case 0 -> { return; }
                 case 1 -> afficherHeros(heros);
@@ -22,6 +22,7 @@ public class Main {
                         heros = creerHeros();
                     }
                 }
+                case 3 -> utiliserInventaire(heros);
                 default -> io.afficher("Choix invalide.");
             }
         }
@@ -57,6 +58,27 @@ public class Main {
                 + personnage.getPointDeVieMax() + " PV)";
     }
 
+    private boolean utiliserInventaire(Heros heros) {
+        if (heros.getInventaire().isEmpty()) {
+            io.afficher("Inventaire vide.");
+            return false;
+        }
+        for (int i = 0; i < heros.getInventaire().size(); i++) {
+            io.afficher("[" + (i + 1) + "] " + heros.getInventaire().get(i));
+        }
+        io.afficher("[0] Retour");
+        int choix = io.lireChoix(heros.getInventaire().size());
+        if (choix == 0) return false;
+        Objet objet = heros.getInventaire().get(choix - 1);
+        int pvAvant = heros.getPointDeVie();
+        heros.utiliserObjetIndex(choix - 1, heros);
+        io.afficher("Utilisé : " + objet.getNom());
+        if (objet instanceof Potion) {
+            io.afficher("PV récupérés : " + (heros.getPointDeVie() - pvAvant));
+        }
+        return true;
+    }
+
     private Monstre monstreAleatoire() {
         return new Gobelin();
     }
@@ -64,7 +86,7 @@ public class Main {
     private void combat(Heros heros, Monstre monstre) {
         while (heros.estVivant() && monstre.estVivant()) {
             io.afficher(etat(heros) + " contre " + etat(monstre));
-            io.afficher("[1] Attaquer  [2] " + heros.competenceSpecialeNom() + "  [3] Fuir");
+            io.afficher("[1] Attaquer  [2] " + heros.competenceSpecialeNom() + "  [3] Utiliser un objet  [4] Fuir");
             switch (io.lireInt()) {
                 case 1 -> io.afficher("Attaque : " + heros.attaquer(monstre) + " dégâts.");
                 case 2 -> {
@@ -76,6 +98,9 @@ public class Main {
                     io.afficher(heros.competenceSpecialeNom() + " : " + degats + " dégâts.");
                 }
                 case 3 -> {
+                    if (!utiliserInventaire(heros)) continue;
+                }
+                case 4 -> {
                     if (ThreadLocalRandom.current().nextInt(100) < 40) {
                         io.afficher("Fuite réussie.");
                         return;

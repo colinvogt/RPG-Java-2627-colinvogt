@@ -2,6 +2,7 @@ public class Arme extends Objet {
     private final int atkBonus;
 
     public Arme(int atkBonus) {
+        super("Arme");
         this.atkBonus = Math.max(1, atkBonus);
     }
 
