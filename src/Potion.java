@@ -11,6 +11,11 @@ public class Potion extends Objet {
     }
 
     @Override
+    public Potion copier() {
+        return new Potion(getNom(), getSoin());
+    }
+
+    @Override
     public void utiliser(Heros cible) {
         cible.soigner(soin);
     }

@@ -9,6 +9,8 @@ public abstract class Objet {
         return nom;
     }
 
+    public abstract Objet copier();
+
     public abstract void utiliser(Heros cible);
 
     @Override

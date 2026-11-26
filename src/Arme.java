@@ -11,6 +11,11 @@ public class Arme extends Objet {
     }
 
     @Override
+    public Arme copier() {
+        return new Arme(getAtkBonus());
+    }
+
+    @Override
     public void utiliser(Heros cible) {
         cible.equiperArme(this);
     }

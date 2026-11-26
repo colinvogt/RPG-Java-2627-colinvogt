@@ -2,6 +2,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class Main {
     private final ConsoleIO io = new ConsoleIO();
+    private final Boutique boutique = new Boutique(io);
 
     public static void main(String[] args) {
         new Main().jouer();
@@ -10,7 +11,7 @@ public class Main {
     private void jouer() {
         Heros heros = creerHeros();
         while (heros != null) {
-            io.afficher("[1] Voir le héros\n[2] Combattre\n[3] Inventaire\n[0] Quitter");
+            io.afficher("[1] Voir le héros\n[2] Combattre\n[3] Inventaire\n[4] Boutique\n[0] Quitter");
             switch (io.lireInt()) {
                 case 0 -> { return; }
                 case 1 -> afficherHeros(heros);
@@ -23,6 +24,7 @@ public class Main {
                     }
                 }
                 case 3 -> utiliserInventaire(heros);
+                case 4 -> boutique.visiter(heros);
                 default -> io.afficher("Choix invalide.");
             }
         }
