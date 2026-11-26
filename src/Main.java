@@ -99,7 +99,10 @@ public class Main {
     }
 
     private Monstre monstreAleatoire() {
-        return new Gobelin();
+        int tirage = ThreadLocalRandom.current().nextInt(100);
+        if (tirage < 50) return new Gobelin();
+        if (tirage < 85) return new Troll();
+        return new Dragon();
     }
 
     private void combat(Heros heros, Monstre monstre) {
@@ -132,7 +135,12 @@ public class Main {
                 }
             }
             if (monstre.estVivant()) {
-                io.afficher(monstre.getNom() + " attaque : " + monstre.attaquer(heros) + " dégâts.");
+                if (ThreadLocalRandom.current().nextInt(4) == 0) {
+                    io.afficher(monstre.getNom() + " utilise " + monstre.competenceSpecialeNom()
+                            + " : " + monstre.competenceSpeciale(heros) + " dégâts.");
+                } else {
+                    io.afficher(monstre.getNom() + " attaque : " + monstre.attaquer(heros) + " dégâts.");
+                }
             }
         }
         if (heros.estVivant()) {
