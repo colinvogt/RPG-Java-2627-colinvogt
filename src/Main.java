@@ -8,6 +8,11 @@ public class Main {
 
        switch (parts) {
            case 1:
+               System.out.println(parts);
+               break;
+           case 0:
+               System.out.println(parts);
+               break;
        }
     }
 }
