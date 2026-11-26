@@ -27,16 +27,18 @@ public final class ConsoleIO {
     }
 
     /**
-     *
-     * @return
+     * Lit le prompt inserer pas l'utilisateur et le transforme en Int
+     * @return un nombre entier saisie pas l'utilisateur
      */
     public int lireInt() {
-        String actionChoisi;
-        actionChoisi = myObj.nextLine();
-        try {
-            int parts = Integer.parseInt(actionChoisi.trim());
-        } catch(Exception e) {
+        while (true) {
+            String saisie = lireString().trim();
 
+            try {
+                return Integer.parseInt(saisie);
+            } catch (NumberFormatException e) {
+                afficher("Entre un nombre entier.");
+            }
         }
     }
 }
