@@ -13,16 +13,16 @@ public class Main {
     private void jouer() {
         Heros heros = creerHeros();
         while (heros != null) {
-            io.afficher("[1] Voir le héros\n[2] Combattre\n[3] Inventaire\n[4] Boutique\n[5] Taverne\n[0] Quitter");
+            io.afficher("[1] Voir le héros\n[2] Préparer un combat\n[3] Inventaire\n[4] Boutique\n[5] Taverne\n[0] Quitter");
             switch (io.lireInt()) {
                 case 0 -> { return; }
                 case 1 -> afficherHeros(heros);
                 case 2 -> {
                     if (heros.estVivant()) {
-                        combat(heros, monstreAleatoire());
+                        preparerCombat(heros);
                     } else {
-                        io.afficher("Héros vaincu. Crée un nouveau héros pour recommencer.");
-                        heros = creerHeros();
+                        io.afficher("Héros vaincu. [1] Créer un héros  [0] Retour");
+                        if (io.lireChoix(1) == 1) heros = creerHeros();
                     }
                 }
                 case 3 -> utiliserInventaire(heros);
@@ -82,6 +82,20 @@ public class Main {
             io.afficher("PV récupérés : " + (heros.getPointDeVie() - pvAvant));
         }
         return true;
+    }
+
+    private void preparerCombat(Heros heros) {
+        while (true) {
+            io.afficher("[1] Gérer l’inventaire  [2] Commencer le combat  [0] Retour");
+            switch (io.lireChoix(2)) {
+                case 0 -> { return; }
+                case 1 -> utiliserInventaire(heros);
+                case 2 -> {
+                    combat(heros, monstreAleatoire());
+                    return;
+                }
+            }
+        }
     }
 
     private Monstre monstreAleatoire() {
